@@ -18,7 +18,7 @@ export default async function AdminDailyReportsPage() {
 
       <div className="overflow-x-auto rounded-lg border bg-card">
         <table className="w-full min-w-[900px] text-sm">
-          <thead className="bg-muted/50 text-left">
+          <thead className="whitespace-nowrap bg-muted/50 text-left">
             <tr>
               <th className="px-4 py-3 font-medium">対象日</th>
               <th className="px-4 py-3 font-medium">アクセス</th>
@@ -34,7 +34,7 @@ export default async function AdminDailyReportsPage() {
           <tbody>
             {reports.map((report) => (
               <tr key={report.id} className="border-t">
-                <td className="px-4 py-3 font-medium">{formatDate(report.date)}</td>
+                <td className="whitespace-nowrap px-4 py-3 font-medium">{formatDate(report.date)}</td>
                 <td className="px-4 py-3">{report.accessCount}</td>
                 <td className="px-4 py-3">{report.uniqueVisitorCount}</td>
                 <td className="px-4 py-3">{report.addedCoverCount}</td>
@@ -42,7 +42,7 @@ export default async function AdminDailyReportsPage() {
                 <td className="px-4 py-3">{formatErrorCounts(report.errorCounts)}</td>
                 <td className="px-4 py-3">{report.pendingReportCount}</td>
                 <td className="px-4 py-3">{report.pendingPerformerCount}</td>
-                <td className="px-4 py-3 text-muted-foreground">
+                <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">
                   {formatDateTime(report.createdAt)}
                 </td>
               </tr>

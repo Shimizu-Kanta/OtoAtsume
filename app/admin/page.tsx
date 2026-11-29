@@ -166,7 +166,17 @@ function YesterdaySection({ reports }: { reports: DailyReport[] }) {
       {latest ? (
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {[
-            { label: "アクセス数", value: latest.accessCount, prev: previous?.accessCount },
+            {
+              label: "アクセス数（PV）",
+              value: latest.accessCount,
+              prev: previous?.accessCount,
+              // 「要対応」と列をそろえるため、カードを増やさずアクセス数の中に並べる。
+              sub: {
+                label: "ユニーク訪問者",
+                value: latest.uniqueVisitorCount,
+                prev: previous?.uniqueVisitorCount
+              }
+            },
             { label: "追加歌唱記録", value: latest.addedCoverCount, prev: previous?.addedCoverCount },
             { label: "新規楽曲", value: latest.addedSongCount, prev: previous?.addedSongCount },
             {
@@ -186,6 +196,20 @@ function YesterdaySection({ reports }: { reports: DailyReport[] }) {
                   </span>
                 ) : null}
               </p>
+              {metric.sub ? (
+                <p className="mt-1 flex items-baseline gap-2 text-xs text-muted-foreground">
+                  <span>{metric.sub.label}</span>
+                  <span className="font-mono text-sm font-semibold tabular-nums text-foreground">
+                    {metric.sub.value}
+                  </span>
+                  {metric.sub.prev !== undefined ? (
+                    <span className="font-mono tabular-nums">
+                      <span className="sr-only">前日比 </span>
+                      {formatDiff(metric.sub.value - metric.sub.prev)}
+                    </span>
+                  ) : null}
+                </p>
+              ) : null}
             </div>
           ))}
         </div>
