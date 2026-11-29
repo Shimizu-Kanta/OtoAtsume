@@ -80,7 +80,8 @@ export default function PrivacyPage() {
           <li>Google OAuth: 管理者ログインに使用します。</li>
           <li>Cloudflare Turnstile: 投稿フォーム等の CAPTCHA 検証に使用します。</li>
           <li>YouTube Data API: YouTube URL から動画タイトル、投稿日、チャンネル名などを取得する補助機能に使用します。</li>
-          <li>Google Cloud / Cloud Run / Cloud SQL: サービスのホスティングとデータ保存に使用します。</li>
+          <li>Google Cloud（Cloud Run / Cloud Storage）: サービスのホスティングと、データベースのバックアップの保存に使用します。</li>
+          <li>Supabase: データベース（データの保存）に使用します。</li>
           <li>Google AdSense: 広告配信に使用します。</li>
           <li>Google アナリティクス: アクセス解析に使用します。</li>
         </ul>
