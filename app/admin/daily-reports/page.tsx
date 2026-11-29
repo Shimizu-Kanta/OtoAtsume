@@ -22,6 +22,7 @@ export default async function AdminDailyReportsPage() {
             <tr>
               <th className="px-4 py-3 font-medium">対象日</th>
               <th className="px-4 py-3 font-medium">アクセス</th>
+              <th className="px-4 py-3 font-medium">ユニーク訪問者</th>
               <th className="px-4 py-3 font-medium">追加歌唱記録</th>
               <th className="px-4 py-3 font-medium">新規楽曲</th>
               <th className="px-4 py-3 font-medium">エラー</th>
@@ -35,6 +36,7 @@ export default async function AdminDailyReportsPage() {
               <tr key={report.id} className="border-t">
                 <td className="px-4 py-3 font-medium">{formatDate(report.date)}</td>
                 <td className="px-4 py-3">{report.accessCount}</td>
+                <td className="px-4 py-3">{report.uniqueVisitorCount}</td>
                 <td className="px-4 py-3">{report.addedCoverCount}</td>
                 <td className="px-4 py-3">{report.addedSongCount}</td>
                 <td className="px-4 py-3">{formatErrorCounts(report.errorCounts)}</td>
@@ -48,7 +50,7 @@ export default async function AdminDailyReportsPage() {
 
             {reports.length === 0 ? (
               <tr>
-                <td className="px-4 py-8 text-center text-muted-foreground" colSpan={8}>
+                <td className="px-4 py-8 text-center text-muted-foreground" colSpan={9}>
                   日次レポートはまだ作成されていません。
                 </td>
               </tr>

@@ -7,6 +7,7 @@ const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
 export type DailySiteReportSummary = {
   date: string;
   accessCount: number;
+  uniqueVisitorCount: number;
   addedCoverCount: number;
   addedSongCount: number;
   pendingReportCount: number;
@@ -19,6 +20,7 @@ export async function createDailySiteReport(dateKey = getDefaultReportDateKey())
 
   const [
     accessCount,
+    groupedVisitors,
     addedCoverCount,
     addedSongCount,
     pendingReportCount,
@@ -30,6 +32,20 @@ export async function createDailySiteReport(dateKey = getDefaultReportDateKey())
         createdAt: {
           gte: start,
           lt: end
+        }
+      }
+    }),
+    // 匿名ID（ブラウザ単位）ごとにまとめ、その件数をユニーク訪問者数とする。
+    // ID を持たない記録（導入前の記録・localStorage が使えないブラウザ）は数えない。
+    db.siteAccessLog.groupBy({
+      by: ["visitorId"],
+      where: {
+        createdAt: {
+          gte: start,
+          lt: end
+        },
+        visitorId: {
+          not: null
         }
       }
     }),
@@ -73,6 +89,7 @@ export async function createDailySiteReport(dateKey = getDefaultReportDateKey())
     })
   ]);
 
+  const uniqueVisitorCount = groupedVisitors.length;
   const errorCounts: Record<string, number> = {};
 
   for (const item of groupedErrors) {
@@ -86,6 +103,7 @@ export async function createDailySiteReport(dateKey = getDefaultReportDateKey())
     create: {
       date: dateForDb,
       accessCount,
+      uniqueVisitorCount,
       addedCoverCount,
       addedSongCount,
       pendingReportCount,
@@ -94,6 +112,7 @@ export async function createDailySiteReport(dateKey = getDefaultReportDateKey())
     },
     update: {
       accessCount,
+      uniqueVisitorCount,
       addedCoverCount,
       addedSongCount,
       pendingReportCount,
@@ -105,6 +124,7 @@ export async function createDailySiteReport(dateKey = getDefaultReportDateKey())
   return {
     date: dateKey,
     accessCount,
+    uniqueVisitorCount,
     addedCoverCount,
     addedSongCount,
     pendingReportCount,

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "おとあつめのプライバシーポリシー"
 };
 
-const updatedAt = "2026年10月21日";
+const updatedAt = "2026年11月29日";
 
 export default function PrivacyPage() {
   return (
@@ -30,6 +30,7 @@ export default function PrivacyPage() {
         <ul className="list-disc space-y-2 pl-5 text-sm leading-7 text-muted-foreground">
           <li>投稿・通報の入力内容</li>
           <li>アクセスした公開ページのパス</li>
+          <li>訪問者数の集計のための、ブラウザごとのランダムな識別子</li>
           <li>レート制限のためにハッシュ化されたアクセス元情報</li>
           <li>管理者ログイン時の Google アカウントのメールアドレス</li>
           <li>サーバーエラーの種類、メッセージ、発生したパス</li>
@@ -57,6 +58,11 @@ export default function PrivacyPage() {
             本サービスでは、利用状況の把握とアクセス解析のため、アクセスされた公開ページのパスを
             <code className="mx-1 rounded bg-muted px-1">SiteAccessLog</code>
             として保存します。管理画面、API、Next.js 内部パスなどはアクセスログの対象外です。この解析は、どのページがよく閲覧されているかといったサービス改善のためにのみ利用します。
+          </p>
+          <p>
+            また、訪問者数を数えるため、ブラウザの localStorage にランダムな識別子（
+            <code className="mx-1 rounded bg-muted px-1">oa_visitor_id</code>
+            ）を保存し、アクセスログと一緒に記録します。この識別子はブラウザごとに無作為に作られるもので、個人を特定する情報とは結び付けず、訪問者数の集計にだけ利用します。ブラウザに保存されたサイトのデータを削除すると、この識別子も削除されます。
           </p>
           <p>
             投稿・通報・活動者申請・重複チェックなどでは、過度な利用を防ぐためにレート制限を行います。この際、アクセス元の IP アドレスおよび User-Agent は、そのままの値では保存せず、ハッシュ化した値（

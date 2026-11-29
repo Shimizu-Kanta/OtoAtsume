@@ -300,10 +300,13 @@ model YouTubeVideoMetadataCache {
 model SiteAccessLog {
   id        String   @id @default(uuid())
   path      String
+  // ブラウザごとのランダムな匿名ID（localStorage の oa_visitor_id）。ユニーク訪問者数の集計にだけ使う。
+  visitorId String?
   createdAt DateTime @default(now())
 
   @@index([createdAt])
   @@index([path])
+  @@index([createdAt, visitorId])
   @@map("site_access_logs")
 }
 
@@ -323,6 +326,7 @@ model DailySiteReport {
   id                    String   @id @default(uuid())
   date                  DateTime @unique @db.Date
   accessCount           Int
+  uniqueVisitorCount    Int      @default(0)
   addedCoverCount       Int
   addedSongCount        Int
   pendingReportCount    Int
