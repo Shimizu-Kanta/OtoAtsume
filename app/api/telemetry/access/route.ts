@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { clientIdentityHash, rateLimitPresets } from "@/lib/rate-limit/http";
 import { checkRateLimit } from "@/lib/rate-limit/persistent";
 import { isLikelyBotUserAgent } from "@/lib/telemetry/bot-filter";
+import { isVisitorId } from "@/lib/telemetry/visitor-id";
 
 export const dynamic = "force-dynamic";
 
@@ -26,8 +27,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true });
     }
 
-    const { path } = (await request.json().catch(() => ({}))) as {
+    const { path, visitorId } = (await request.json().catch(() => ({}))) as {
       path?: unknown;
+      visitorId?: unknown;
     };
 
     if (typeof path !== "string" || !isPublicPagePath(path)) {
@@ -36,7 +38,9 @@ export async function POST(request: Request) {
 
     await db.siteAccessLog.create({
       data: {
-        path: normalizePath(path)
+        path: normalizePath(path),
+        // UUID 形式のときだけ保存する。それ以外（未送信・改ざん）は null にして、記録自体は残す。
+        visitorId: isVisitorId(visitorId) ? visitorId.toLowerCase() : null
       }
     });
 

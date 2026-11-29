@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 import { isInternalViewer, syncInternalFlag } from "@/lib/telemetry/internal-viewer";
+import { getOrCreateVisitorId } from "@/lib/telemetry/visitor-id";
 
 // JS を実行するヘッドレスブラウザ系のボットは、ページを開いた直後に記録を送って去っていく。
 // ページ表示の直後には送らず、人らしい反応（最初の操作か、表示状態での合計10秒の滞在）が
@@ -42,6 +43,9 @@ function markHumanConfirmed() {
 }
 
 function sendAccessLog(path: string) {
+  // 匿名IDは実際に記録を送るときにだけ作る（ボットや内部閲覧者のブラウザには保存しない）。
+  const visitorId = getOrCreateVisitorId();
+
   // 送信済みの記録は遷移やアンマウントで中断しない。
   // リンクを押した操作(pointerdown)で送った直後に遷移しても、その記録を失わないようにするため。
   fetch("/api/telemetry/access", {
@@ -49,7 +53,7 @@ function sendAccessLog(path: string) {
     headers: {
       "Content-Type": "application/json"
     },
-    body: JSON.stringify({ path }),
+    body: JSON.stringify({ path, visitorId }),
     keepalive: true
   }).catch(() => {
     // アクセスログの失敗はユーザー体験に影響させない
